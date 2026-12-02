@@ -13,6 +13,19 @@ A GNOME Shell extension that puts Tailscale in **Quick Settings**, next to Wi‑
 
 > **Disclaimer:** this is an **unofficial** project by Liptech. It is **not affiliated with, sponsored or endorsed by Tailscale Inc.** “Tailscale” is a registered trademark of Tailscale Inc., used here only to say which software the extension works with.
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/tailscale-quick-settings-en.png" alt="Quick Settings menu with the list of machines" width="300">
+  <img src="screenshots/tailscale-exit-node-en.png" alt="Choosing an exit node" width="300">
+</p>
+<p align="center">
+  <img src="screenshots/preferences-general-en.png" alt="Preferences" width="380">
+  <img src="screenshots/preferences-about-en.png" alt="About page" width="380">
+</p>
+
+<sub>Screenshots use example data.</sub>
+
 ## Features
 
 - Connect and disconnect (`tailscale up` / `tailscale down`)

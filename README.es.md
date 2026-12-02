@@ -13,6 +13,19 @@ Extensión de GNOME Shell que coloca Tailscale en la **Configuración rápida**,
 
 > **Aviso:** este es un proyecto **no oficial** de Liptech. **No está afiliado, patrocinado ni respaldado por Tailscale Inc.** «Tailscale» es una marca registrada de Tailscale Inc. y aparece aquí solo para indicar con qué software funciona la extensión.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="screenshots/tailscale-quick-settings-en.png" alt="Menú de Configuración rápida con la lista de equipos" width="300">
+  <img src="screenshots/tailscale-exit-node-en.png" alt="Elección del nodo de salida" width="300">
+</p>
+<p align="center">
+  <img src="screenshots/preferences-general-en.png" alt="Preferencias" width="380">
+  <img src="screenshots/preferences-about-en.png" alt="Página Acerca de" width="380">
+</p>
+
+<sub>Las capturas usan datos de ejemplo (en inglés).</sub>
+
 ## Funciones
 
 - Conecta y desconecta (`tailscale up` / `tailscale down`)
