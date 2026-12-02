@@ -1,11 +1,12 @@
 {
   "uuid": "tailscale-quick@liptech",
-  "name": "Tailscale Quick Settings (não oficial)",
-  "description": "Controle o Tailscale pelas Configurações Rápidas do GNOME: ligar/desligar, lista de máquinas da tailnet (clique copia o IP), exit node, aceitar rotas, DNS e shields up.\n\nUnofficial Tailscale toggle for GNOME Quick Settings: connect/disconnect, tailnet machines (click to copy IP), exit node and common options.\n\nRequer / Requires: sudo tailscale set --operator=$USER\n\nProjeto não oficial, feito por Liptech. Não é afiliado, patrocinado nem endossado pela Tailscale Inc. \"Tailscale\" é marca registrada da Tailscale Inc.\nUnofficial project by Liptech, not affiliated with or endorsed by Tailscale Inc.",
+  "name": "Tailscale Quick Settings (Unofficial)",
+  "description": "Unofficial Tailscale toggle for GNOME Quick Settings: connect/disconnect, list tailnet machines, choose an exit node, accept routes, Tailscale DNS and shields up.\nClipboard: clicking a machine copies its Tailscale IP to the clipboard (only on click; the clipboard is never read).\nRequires: sudo tailscale set --operator=$USER\n\nPT-BR: Controle o Tailscale pelas Configurações Rápidas do GNOME. Clicar numa máquina copia o IP para a área de transferência.\nES: Controle Tailscale desde la Configuración rápida de GNOME. Al hacer clic en un equipo se copia su IP al portapapeles.\n\nUnofficial project by Liptech. Not affiliated with, sponsored or endorsed by Tailscale Inc. \"Tailscale\" is a registered trademark of Tailscale Inc.",
   "url": "https://github.com/liptech/gnome-tailscale-quick",
   "shell-version": [
     "46"
   ],
   "settings-schema": "org.gnome.shell.extensions.tailscale-quick",
+  "gettext-domain": "tailscale-quick@liptech",
   "version-name": "1.0"
 }

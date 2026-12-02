@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: extension.js:33
+msgid "Copied: %s"
+msgstr ""
+
+#: extension.js:38
+msgid "Tailscale: permission denied"
+msgstr ""
+
+#: extension.js:39
+msgid "Run once in a terminal:\n%s"
+msgstr ""
+
+#: extension.js:58
+msgid "exit node"
+msgstr ""
+
+#: extension.js:84
+msgid "Loading…"
+msgstr ""
+
+#: extension.js:95
+msgid "Machines"
+msgstr ""
+
+#: extension.js:98
+msgid "Exit node"
+msgstr ""
+
+#: extension.js:103
+msgid "Accept routes"
+msgstr ""
+
+#: extension.js:104
+msgid "Use Tailscale DNS"
+msgstr ""
+
+#: extension.js:105
+msgid "Block incoming connections"
+msgstr ""
+
+#: extension.js:109
+msgid "Admin console"
+msgstr ""
+
+#: extension.js:113
+msgid "Settings"
+msgstr ""
+
+#: extension.js:162
+msgid "via %s"
+msgstr ""
+
+#: extension.js:164
+msgid "Login required"
+msgstr ""
+
+#: extension.js:166
+msgid "Disconnected"
+msgstr ""
+
+#: extension.js:182
+msgid "Log in to Tailscale…"
+msgstr ""
+
+#: extension.js:185
+msgid "This machine: %s — %s"
+msgstr ""
+
+#: extension.js:195
+msgid "Machines (%d/%d online)"
+msgstr ""
+
+#: extension.js:201
+msgid "No machines"
+msgstr ""
+
+#: extension.js:205
+msgid "Exit node: %s"
+msgstr ""
+
+#: extension.js:205
+msgid "none"
+msgstr ""
+
+#: extension.js:207
+msgid "None"
+msgstr ""
+
+#: extension.js:215
+msgid "offline"
+msgstr ""
+
+#: extension.js:354
+msgid "tailscale not installed"
+msgstr ""
+
+#: extension.js:354
+msgid "tailscaled unavailable"
+msgstr ""
+
+#: extension.js:386
+msgid "Disconnecting…"
+msgstr ""
+
+#: extension.js:388
+msgid "Connecting…"
+msgstr ""
+
+#: tailscale.js:37
+msgid "Could not run %s: %s"
+msgstr ""
+
+#: tailscale.js:43
+msgid "tailscale %s failed"
+msgstr ""
+
+#: prefs.js:19 prefs.js:23
+msgid "General"
+msgstr ""
+
+#: prefs.js:27
+msgid "Refresh interval"
+msgstr ""
+
+#: prefs.js:28
+msgid "Seconds between queries to tailscaled"
+msgstr ""
+
+#: prefs.js:32
+msgid "Show offline machines"
+msgstr ""
+
+#: prefs.js:37
+msgid "Panel icon"
+msgstr ""
+
+#: prefs.js:38
+msgid "Show the icon in the top bar while connected"
+msgstr ""
+
+#: prefs.js:44
+msgid "Permissions"
+msgstr ""
+
+#: prefs.js:45
+msgid "To connect/disconnect without sudo, run once:\n%s"
+msgstr ""
+
+#: prefs.js:54
+msgid "About"
+msgstr ""
+
+#: prefs.js:88
+msgid "Tailscale Quick Settings (Unofficial)"
+msgstr ""
+
+#: prefs.js:92
+msgid "Version %s"
+msgstr ""
+
+#: prefs.js:97
+msgid "<b>Unofficial</b> project, developed by <b>Liptech</b>."
+msgstr ""
+
+#: prefs.js:98
+msgid "Not affiliated with, sponsored or endorsed by Tailscale Inc."
+msgstr ""
+
+#: prefs.js:99
+msgid "“Tailscale” is a registered trademark of Tailscale Inc."
+msgstr ""
+
+#: prefs.js:106
+msgid "License GPL-2.0-or-later. No warranty."
+msgstr ""
+
+#: prefs.js:112
+msgid "Source code"
+msgstr ""

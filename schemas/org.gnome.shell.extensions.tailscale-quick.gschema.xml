@@ -4,15 +4,15 @@
     <key name="refresh-interval" type="i">
       <range min="3" max="300"/>
       <default>10</default>
-      <summary>Intervalo de atualização (segundos)</summary>
+      <summary>Refresh interval (seconds)</summary>
     </key>
     <key name="show-offline" type="b">
       <default>true</default>
-      <summary>Mostrar máquinas offline</summary>
+      <summary>Show offline machines</summary>
     </key>
     <key name="show-panel-icon" type="b">
       <default>true</default>
-      <summary>Mostrar ícone no painel quando conectado</summary>
+      <summary>Show panel icon while connected</summary>
     </key>
   </schema>
 </schemalist>

@@ -5,67 +5,79 @@
   </picture>
 </p>
 
-# Tailscale Quick Settings (não oficial)
+# Tailscale Quick Settings (Unofficial)
 
-Extensão do GNOME Shell que coloca o Tailscale nas **Configurações Rápidas**, ao lado de Wi‑Fi e VPN. Feita por **Liptech**.
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
-> **Aviso:** este é um projeto **não oficial**, feito pela Liptech. Ele **não é afiliado, patrocinado nem endossado pela Tailscale Inc.** “Tailscale” é marca registrada da Tailscale Inc. e aparece aqui só para dizer com qual software a extensão funciona.
->
-> *Unofficial project by Liptech. Not affiliated with, sponsored or endorsed by Tailscale Inc.*
+A GNOME Shell extension that puts Tailscale in **Quick Settings**, next to Wi‑Fi and VPN. Made by **Liptech**.
 
-## Recursos
+> **Disclaimer:** this is an **unofficial** project by Liptech. It is **not affiliated with, sponsored or endorsed by Tailscale Inc.** “Tailscale” is a registered trademark of Tailscale Inc., used here only to say which software the extension works with.
 
-- Liga e desliga a conexão (`tailscale up` / `tailscale down`)
-- Lista as máquinas da tailnet, com as online primeiro. Clicar em uma copia o IP 100.x
-- Escolhe ou remove o exit node
-- Chaves para aceitar rotas, usar o DNS do Tailscale e bloquear conexões de entrada (shields up)
-- Botão de login quando o nó precisa autenticar (abre a URL no navegador)
-- Ícone no painel enquanto estiver conectado
-- Preferências: intervalo de atualização, mostrar máquinas offline, ícone no painel
+## Features
 
-A extensão usa o comando `tailscale` que já vem com o cliente oficial. Nada roda como root.
+- Connect and disconnect (`tailscale up` / `tailscale down`)
+- List the machines in your tailnet, online ones first. Clicking one copies its 100.x IP to the clipboard
+- Choose or clear the exit node
+- Switches for accept routes, Tailscale DNS and blocking incoming connections (shields up)
+- Log-in button when the node needs to authenticate (opens the URL in your browser)
+- Panel icon while connected
+- Preferences: refresh interval, show offline machines, panel icon
+- Languages: English, Portuguese (Brazil), Spanish
 
-## Requisitos
+The extension uses the `tailscale` command that ships with the official client. Nothing runs as root. It only writes to the clipboard when you click an IP and never reads from it.
+
+## Requirements
 
 - GNOME Shell 46
-- Tailscale instalado, com o serviço `tailscaled` rodando
-- Seu usuário definido como operador, para não precisar de sudo (basta uma vez):
+- Tailscale installed, with the `tailscaled` service running
+- Your user set as the operator, so sudo isn't needed (only once):
 
   ```bash
   sudo tailscale set --operator=$USER
   ```
 
-## Instalação local
+## Local install
 
 ```bash
 ./install.sh
 ```
 
-No Wayland, o GNOME só carrega extensões novas depois de sair da sessão e entrar de novo.
+On Wayland, GNOME only loads new extensions after you log out and back in.
 
-## Gerar o pacote para o extensions.gnome.org
+## Build the package for extensions.gnome.org
 
 ```bash
 ./build.sh
 ```
 
-O zip fica em `dist/tailscale-quick@liptech.shell-extension.zip`. Envie esse arquivo em <https://extensions.gnome.org/upload/>.
+The zip is written to `dist/tailscale-quick@liptech.shell-extension.zip`.
 
-## Desenvolvimento
+## Translations
+
+Translations live in `po/`. After changing strings in the code:
+
+```bash
+python3 tools/i18n.py extract
+```
+
+This updates `po/tailscale-quick@liptech.pot`. Translate the new strings in each `po/<lang>.po`. `build.sh` compiles them, so the system `gettext` package isn't needed.
+
+## Development
 
 - Logs: `journalctl -f -o cat /usr/bin/gnome-shell`
-- Preferências: `gnome-extensions prefs tailscale-quick@liptech`
+- Preferences: `gnome-extensions prefs tailscale-quick@liptech`
 
-| Arquivo | Função |
+| File | Purpose |
 |---|---|
-| `extension.js` | Botão, menu e ícone do painel |
-| `tailscale.js` | Comunicação com o comando `tailscale` |
-| `prefs.js` | Preferências e página "Sobre" (libadwaita) |
-| `schemas/` | Configurações da extensão |
-| `assets/` | Logos da Liptech (tema claro e escuro) |
+| `extension.js` | Toggle, menu and panel icon |
+| `tailscale.js` | Talks to the `tailscale` command |
+| `prefs.js` | Preferences and About page (libadwaita) |
+| `schemas/` | Extension settings |
+| `po/`, `tools/i18n.py` | Translations |
+| `assets/` | Liptech logos (light and dark theme) |
 
-## Licença
+## License
 
-GPL-2.0-or-later. Veja [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE).
 
-© Liptech. O logo da Liptech pertence à Liptech.
+© Liptech. The Liptech logo belongs to Liptech.

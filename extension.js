@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Tailscale Quick Settings (não oficial) — Liptech. Sem afiliação com a Tailscale Inc.
+// Tailscale Quick Settings (Unofficial) — by Liptech. Not affiliated with Tailscale Inc.
 import GObject from 'gi://GObject';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
@@ -9,12 +9,12 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {QuickMenuToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/quickSettings.js';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {Tailscale, TailscaleError} from './tailscale.js';
 
 const ADMIN_URL = 'https://login.tailscale.com/admin/machines';
-const OPERATOR_HINT = 'Execute uma vez no terminal:\nsudo tailscale set --operator=$USER';
+const OPERATOR_CMD = 'sudo tailscale set --operator=$USER';
 
 function shortName(peer) {
     // DNSName = "host.tailnet.ts.net." -> "host"
@@ -27,26 +27,35 @@ function ipv4(peer) {
         (peer.TailscaleIPs ?? [])[0] ?? '';
 }
 
+// Clipboard: only written when the user clicks an IP address (declared in metadata).
 function copyToClipboard(text, gicon) {
     St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
-    Main.osdWindowManager.show(-1, gicon, `Copiado: ${text}`);
+    Main.osdWindowManager.show(-1, gicon, _('Copied: %s').format(text));
+}
+
+function notifyError(e) {
+    if (e instanceof TailscaleError && e.accessDenied) {
+        Main.notify(_('Tailscale: permission denied'),
+            _('Run once in a terminal:\n%s').format(OPERATOR_CMD));
+    } else {
+        Main.notify('Tailscale', e.message);
+    }
 }
 
 const PeerItem = GObject.registerClass(
 class PeerItem extends PopupMenu.PopupBaseMenuItem {
     _init(peer, gicon) {
         super._init();
-        this._ip = ipv4(peer);
+        const ip = ipv4(peer);
 
-        const dot = new St.Label({
+        this.add_child(new St.Label({
             text: peer.Online ? '●' : '○',
             style: peer.Online ? 'color: #33d17a;' : 'opacity: 0.5;',
             y_align: Clutter.ActorAlign.CENTER,
-        });
-        this.add_child(dot);
+        }));
 
         const name = new St.Label({
-            text: shortName(peer) + (peer.ExitNode ? '  (exit node)' : ''),
+            text: shortName(peer) + (peer.ExitNode ? `  (${_('exit node')})` : ''),
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -56,12 +65,12 @@ class PeerItem extends PopupMenu.PopupBaseMenuItem {
         this.label_actor = name;
 
         this.add_child(new St.Label({
-            text: this._ip,
+            text: ip,
             style: 'opacity: 0.6; font-feature-settings: "tnum";',
             y_align: Clutter.ActorAlign.CENTER,
         }));
 
-        this.connect('activate', () => copyToClipboard(this._ip, gicon));
+        this.connect('activate', () => copyToClipboard(ip, gicon));
     }
 });
 
@@ -72,56 +81,57 @@ class TailscaleToggle extends QuickMenuToggle {
         this._gicon = Gio.icon_new_for_string(`${ext.path}/icons/tailscale-symbolic.svg`);
         super._init({
             title: 'Tailscale',
-            subtitle: 'Carregando…',
+            subtitle: _('Loading…'),
             gicon: this._gicon,
             toggleMode: false,
         });
         this.menu.setHeader(this._gicon, 'Tailscale', '');
+        this.needsLogin = false;
+        this._lastKey = null;
 
         this._selfSection = new PopupMenu.PopupMenuSection();
         this.menu.addMenuItem(this._selfSection);
 
-        this._peersMenu = new PopupMenu.PopupSubMenuMenuItem('Máquinas', false);
+        this._peersMenu = new PopupMenu.PopupSubMenuMenuItem(_('Machines'), false);
         this.menu.addMenuItem(this._peersMenu);
 
-        this._exitMenu = new PopupMenu.PopupSubMenuMenuItem('Exit node', false);
+        this._exitMenu = new PopupMenu.PopupSubMenuMenuItem(_('Exit node'), false);
         this.menu.addMenuItem(this._exitMenu);
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        this._routesSwitch = new PopupMenu.PopupSwitchMenuItem('Aceitar rotas', false);
-        this._routesSwitch.connect('toggled', (_i, state) =>
-            this._ext.runAction(ts => ts.setAcceptRoutes(state)));
-        this.menu.addMenuItem(this._routesSwitch);
-
-        this._dnsSwitch = new PopupMenu.PopupSwitchMenuItem('Usar DNS do Tailscale', false);
-        this._dnsSwitch.connect('toggled', (_i, state) =>
-            this._ext.runAction(ts => ts.setAcceptDns(state)));
-        this.menu.addMenuItem(this._dnsSwitch);
-
-        this._shieldsSwitch = new PopupMenu.PopupSwitchMenuItem('Bloquear conexões de entrada', false);
-        this._shieldsSwitch.connect('toggled', (_i, state) =>
-            this._ext.runAction(ts => ts.setShieldsUp(state)));
-        this.menu.addMenuItem(this._shieldsSwitch);
+        this._routesSwitch = this._addSwitch(_('Accept routes'), (ts, s) => ts.setAcceptRoutes(s));
+        this._dnsSwitch = this._addSwitch(_('Use Tailscale DNS'), (ts, s) => ts.setAcceptDns(s));
+        this._shieldsSwitch = this._addSwitch(_('Block incoming connections'), (ts, s) => ts.setShieldsUp(s));
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        this.menu.addAction('Console de administração', () => {
+        this.menu.addAction(_('Admin console'), () => {
             Gio.AppInfo.launch_default_for_uri(ADMIN_URL, null);
             Main.panel.closeQuickSettings();
         });
-        this.menu.addAction('Configurações', () => {
+        this.menu.addAction(_('Settings'), () => {
             this._ext.openPreferences();
             Main.panel.closeQuickSettings();
         });
 
-        this.connect('clicked', () => this._ext.toggleConnection());
-        this.menu.connect('open-state-changed', (_m, open) => {
+        this._clickedId = this.connect('clicked', () => this._ext.toggleConnection());
+        this._openStateId = this.menu.connect('open-state-changed', (_m, open) => {
             if (open)
                 this._ext.refresh();
         });
+    }
 
-        this._lastKey = null;
+    _addSwitch(label, action) {
+        const item = new PopupMenu.PopupSwitchMenuItem(label, false);
+        item.connect('toggled', (_i, state) => this._ext.runAction(ts => action(ts, state)));
+        this.menu.addMenuItem(item);
+        return item;
+    }
+
+    get _optionalItems() {
+        return [this._peersMenu, this._exitMenu, this._routesSwitch,
+            this._dnsSwitch, this._shieldsSwitch];
     }
 
     setBusy(text) {
@@ -130,12 +140,11 @@ class TailscaleToggle extends QuickMenuToggle {
 
     setError(text) {
         this.checked = false;
+        this.needsLogin = false;
         this.subtitle = text;
         this.menu.setHeader(this._gicon, 'Tailscale', text);
         this._lastKey = null;
-        for (const item of [this._peersMenu, this._exitMenu, this._routesSwitch,
-            this._dnsSwitch, this._shieldsSwitch])
-            item.visible = false;
+        this._optionalItems.forEach(item => (item.visible = false));
         this._selfSection.removeAll();
     }
 
@@ -148,19 +157,18 @@ class TailscaleToggle extends QuickMenuToggle {
         const exitPeer = peers.find(p => p.ExitNode);
 
         this.checked = running;
+        this.needsLogin = state === 'NeedsLogin';
         if (running)
-            this.subtitle = exitPeer ? `via ${shortName(exitPeer)}` : ipv4(self);
-        else if (state === 'NeedsLogin')
-            this.subtitle = 'Login necessário';
+            this.subtitle = exitPeer ? _('via %s').format(shortName(exitPeer)) : ipv4(self);
+        else if (this.needsLogin)
+            this.subtitle = _('Login required');
         else
-            this.subtitle = 'Desconectado';
+            this.subtitle = _('Disconnected');
         this.menu.setHeader(this._gicon, 'Tailscale', running ? tailnet : this.subtitle);
 
-        for (const item of [this._peersMenu, this._exitMenu, this._routesSwitch,
-            this._dnsSwitch, this._shieldsSwitch])
-            item.visible = running;
+        this._optionalItems.forEach(item => (item.visible = running));
 
-        // Evita reconstruir o menu (e piscar) se nada mudou.
+        // Avoid rebuilding (and flickering) the menu when nothing changed.
         const key = JSON.stringify([state, showOffline, ipv4(self), self.HostName,
             peers.map(p => [p.ID, p.Online, p.ExitNode, p.ExitNodeOption, p.DNSName]),
             prefs?.RouteAll, prefs?.CorpDNS, prefs?.ShieldsUp]);
@@ -168,45 +176,49 @@ class TailscaleToggle extends QuickMenuToggle {
             return;
         this._lastKey = key;
 
-        // Esta máquina / login
+        // This machine / login
         this._selfSection.removeAll();
-        if (state === 'NeedsLogin') {
-            this._selfSection.addAction('Entrar na conta Tailscale…', () => this._ext.login());
+        if (this.needsLogin) {
+            this._selfSection.addAction(_('Log in to Tailscale…'), () => this._ext.login());
         } else if (self.TailscaleIPs) {
-            const item = new PopupMenu.PopupMenuItem(`Esta máquina: ${shortName(self)}  —  ${ipv4(self)}`);
+            const item = new PopupMenu.PopupMenuItem(
+                _('This machine: %s — %s').format(shortName(self), ipv4(self)));
             item.connect('activate', () => copyToClipboard(ipv4(self), this._gicon));
             this._selfSection.addMenuItem(item);
         }
 
-        // Máquinas
+        // Machines
         const sorted = peers
             .filter(p => showOffline || p.Online)
             .sort((a, b) => (b.Online - a.Online) || shortName(a).localeCompare(shortName(b)));
         const online = peers.filter(p => p.Online).length;
-        this._peersMenu.label.text = `Máquinas (${online}/${peers.length} online)`;
+        this._peersMenu.label.text = _('Machines (%d/%d online)').format(online, peers.length);
         this._peersMenu.menu.removeAll();
         for (const p of sorted)
             this._peersMenu.menu.addMenuItem(new PeerItem(p, this._gicon));
-        if (sorted.length === 0)
-            this._peersMenu.menu.addMenuItem(new PopupMenu.PopupMenuItem('Nenhuma máquina', {reactive: false}));
+        if (sorted.length === 0) {
+            this._peersMenu.menu.addMenuItem(
+                new PopupMenu.PopupMenuItem(_('No machines'), {reactive: false}));
+        }
 
         // Exit node
-        this._exitMenu.label.text = `Exit node: ${exitPeer ? shortName(exitPeer) : 'nenhum'}`;
+        this._exitMenu.label.text = _('Exit node: %s').format(exitPeer ? shortName(exitPeer) : _('none'));
         this._exitMenu.menu.removeAll();
-        const none = new PopupMenu.PopupMenuItem('Nenhum');
+        const none = new PopupMenu.PopupMenuItem(_('None'));
         none.setOrnament(exitPeer ? PopupMenu.Ornament.NONE : PopupMenu.Ornament.CHECK);
         none.connect('activate', () => this._ext.runAction(ts => ts.setExitNode('')));
         this._exitMenu.menu.addMenuItem(none);
         const exitNodes = peers.filter(p => p.ExitNodeOption)
             .sort((a, b) => shortName(a).localeCompare(shortName(b)));
         for (const p of exitNodes) {
-            const item = new PopupMenu.PopupMenuItem(shortName(p) + (p.Online ? '' : '  (offline)'));
+            const item = new PopupMenu.PopupMenuItem(
+                shortName(p) + (p.Online ? '' : `  (${_('offline')})`));
             item.setOrnament(p.ExitNode ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
             item.connect('activate', () => this._ext.runAction(ts => ts.setExitNode(ipv4(p))));
             this._exitMenu.menu.addMenuItem(item);
         }
 
-        // Switches (sem disparar 'toggled')
+        // Switches (setToggleState does not emit 'toggled')
         if (prefs) {
             this._routesSwitch.setToggleState(!!prefs.RouteAll);
             this._dnsSwitch.setToggleState(!!prefs.CorpDNS);
@@ -214,6 +226,25 @@ class TailscaleToggle extends QuickMenuToggle {
         }
         for (const s of [this._routesSwitch, this._dnsSwitch, this._shieldsSwitch])
             s.reactive = !!prefs;
+    }
+
+    destroy() {
+        this.menu.disconnect(this._openStateId);
+        this.disconnect(this._clickedId);
+        this._peersMenu.destroy();
+        this._exitMenu.destroy();
+        this._routesSwitch.destroy();
+        this._dnsSwitch.destroy();
+        this._shieldsSwitch.destroy();
+        this._selfSection.destroy();
+        this._peersMenu = null;
+        this._exitMenu = null;
+        this._routesSwitch = null;
+        this._dnsSwitch = null;
+        this._shieldsSwitch = null;
+        this._selfSection = null;
+        this._ext = null;
+        super.destroy();
     }
 });
 
@@ -235,6 +266,8 @@ class TailscaleIndicator extends SystemIndicator {
 
     destroy() {
         this.quickSettingsItems.forEach(item => item.destroy());
+        this.toggle = null;
+        this._indicator = null;
         super.destroy();
     }
 });
@@ -308,9 +341,8 @@ export default class TailscaleQuickExtension extends Extension {
         try {
             const [status, prefs] = await Promise.all([ts.status(), ts.prefs()]);
             if (this._ts !== ts)
-                return; // desabilitada durante a chamada
-            const toggle = this._indicator.toggle;
-            toggle.update(status, prefs, this._settings.get_boolean('show-offline'));
+                return; // disabled while waiting
+            this._indicator.toggle.update(status, prefs, this._settings.get_boolean('show-offline'));
             this._indicator.setConnected(status.BackendState === 'Running',
                 this._settings.get_boolean('show-panel-icon'));
 
@@ -323,7 +355,7 @@ export default class TailscaleQuickExtension extends Extension {
                 return;
             this._indicator.setConnected(false, false);
             this._indicator.toggle.setError(e instanceof TailscaleError && e.notInstalled
-                ? 'tailscale não instalado' : 'tailscaled indisponível');
+                ? _('tailscale not installed') : _('tailscaled unavailable'));
             console.debug(`[tailscale-quick] ${e.message}`);
         } finally {
             this._refreshing = false;
@@ -342,10 +374,7 @@ export default class TailscaleQuickExtension extends Extension {
         } catch (e) {
             if (this._ts !== ts || e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 return;
-            if (e instanceof TailscaleError && e.accessDenied)
-                Main.notify('Tailscale: permissão negada', OPERATOR_HINT);
-            else
-                Main.notify('Tailscale', e.message);
+            notifyError(e);
         } finally {
             this._busy = false;
         }
@@ -355,23 +384,21 @@ export default class TailscaleQuickExtension extends Extension {
 
     toggleConnection() {
         const toggle = this._indicator.toggle;
-        if (toggle.subtitle === 'Login necessário') {
+        if (toggle.needsLogin)
             this.login();
-            return;
-        }
-        if (toggle.checked)
-            this.runAction(ts => ts.down(), 'Desconectando…');
+        else if (toggle.checked)
+            this.runAction(ts => ts.down(), _('Disconnecting…'));
         else
-            this.runAction(ts => ts.up(), 'Conectando…');
+            this.runAction(ts => ts.up(), _('Connecting…'));
     }
 
     login() {
         Main.panel.closeQuickSettings();
         this._openAuthUrl = true;
-        // `tailscale login` só retorna depois que o login termina; não esperamos.
+        // `tailscale login` only returns after login completes; don't wait for it.
         this._ts.login().catch(e => {
             if (e instanceof TailscaleError && e.accessDenied)
-                Main.notify('Tailscale: permissão negada', OPERATOR_HINT);
+                notifyError(e);
         }).finally(() => this._ts && this.refresh());
         for (const s of [1, 2, 4, 8])
             this._later(s, () => this.refresh());

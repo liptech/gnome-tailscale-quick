@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: tailscale-quick@liptech\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Copied: %s"
+msgstr "Copiado: %s"
+
+msgid "Tailscale: permission denied"
+msgstr "Tailscale: permissão negada"
+
+msgid "Run once in a terminal:\n%s"
+msgstr "Execute uma vez no terminal:\n%s"
+
+msgid "exit node"
+msgstr "exit node"
+
+msgid "Loading…"
+msgstr "Carregando…"
+
+msgid "Machines"
+msgstr "Máquinas"
+
+msgid "Exit node"
+msgstr "Exit node"
+
+msgid "Accept routes"
+msgstr "Aceitar rotas"
+
+msgid "Use Tailscale DNS"
+msgstr "Usar DNS do Tailscale"
+
+msgid "Block incoming connections"
+msgstr "Bloquear conexões de entrada"
+
+msgid "Admin console"
+msgstr "Console de administração"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "via %s"
+msgstr "via %s"
+
+msgid "Login required"
+msgstr "Login necessário"
+
+msgid "Disconnected"
+msgstr "Desconectado"
+
+msgid "Log in to Tailscale…"
+msgstr "Entrar na conta Tailscale…"
+
+msgid "This machine: %s — %s"
+msgstr "Esta máquina: %s — %s"
+
+msgid "Machines (%d/%d online)"
+msgstr "Máquinas (%d/%d online)"
+
+msgid "No machines"
+msgstr "Nenhuma máquina"
+
+msgid "Exit node: %s"
+msgstr "Exit node: %s"
+
+msgid "none"
+msgstr "nenhum"
+
+msgid "None"
+msgstr "Nenhum"
+
+msgid "offline"
+msgstr "offline"
+
+msgid "tailscale not installed"
+msgstr "tailscale não instalado"
+
+msgid "tailscaled unavailable"
+msgstr "tailscaled indisponível"
+
+msgid "Disconnecting…"
+msgstr "Desconectando…"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Could not run %s: %s"
+msgstr "Não foi possível executar %s: %s"
+
+msgid "tailscale %s failed"
+msgstr "tailscale %s falhou"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Refresh interval"
+msgstr "Intervalo de atualização"
+
+msgid "Seconds between queries to tailscaled"
+msgstr "Segundos entre consultas ao tailscaled"
+
+msgid "Show offline machines"
+msgstr "Mostrar máquinas offline"
+
+msgid "Panel icon"
+msgstr "Ícone no painel"
+
+msgid "Show the icon in the top bar while connected"
+msgstr "Mostrar o ícone na barra superior quando conectado"
+
+msgid "Permissions"
+msgstr "Permissões"
+
+msgid "To connect/disconnect without sudo, run once:\n%s"
+msgstr "Para ligar/desligar sem sudo, execute uma vez:\n%s"
+
+msgid "About"
+msgstr "Sobre"
+
+msgid "Tailscale Quick Settings (Unofficial)"
+msgstr "Tailscale Quick Settings (não oficial)"
+
+msgid "Version %s"
+msgstr "Versão %s"
+
+msgid "<b>Unofficial</b> project, developed by <b>Liptech</b>."
+msgstr "Projeto <b>não oficial</b>, desenvolvido por <b>Liptech</b>."
+
+msgid "Not affiliated with, sponsored or endorsed by Tailscale Inc."
+msgstr "Não é afiliado, patrocinado nem endossado pela Tailscale Inc."
+
+msgid "“Tailscale” is a registered trademark of Tailscale Inc."
+msgstr "“Tailscale” é marca registrada da Tailscale Inc."
+
+msgid "License GPL-2.0-or-later. No warranty."
+msgstr "Licença GPL-2.0-or-later. Sem nenhuma garantia."
+
+msgid "Source code"
+msgstr "Código-fonte"
