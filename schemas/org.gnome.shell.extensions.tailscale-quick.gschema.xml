@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.tailscale-quick" path="/org/gnome/shell/extensions/tailscale-quick/">
+    <key name="refresh-interval" type="i">
+      <range min="3" max="300"/>
+      <default>10</default>
+      <summary>Intervalo de atualização (segundos)</summary>
+    </key>
+    <key name="show-offline" type="b">
+      <default>true</default>
+      <summary>Mostrar máquinas offline</summary>
+    </key>
+    <key name="show-panel-icon" type="b">
+      <default>true</default>
+      <summary>Mostrar ícone no painel quando conectado</summary>
+    </key>
+  </schema>
+</schemalist>
