@@ -11,5 +11,5 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.tailscale-quick",
   "gettext-domain": "tailscale-quick@liptech",
-  "version-name": "1.0"
+  "version-name": "1.1"
 }
