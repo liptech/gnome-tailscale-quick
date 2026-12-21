@@ -48,6 +48,9 @@ msgstr "via %s"
 msgid "Login required"
 msgstr "Login necessário"
 
+msgid "Awaiting approval"
+msgstr "Aguardando aprovação"
+
 msgid "Disconnected"
 msgstr "Desconectado"
 
@@ -92,6 +95,9 @@ msgstr "Não foi possível executar %s: %s"
 
 msgid "tailscale %s failed"
 msgstr "tailscale %s falhou"
+
+msgid "tailscale %s timed out"
+msgstr "tailscale %s excedeu o tempo limite"
 
 msgid "General"
 msgstr "Geral"

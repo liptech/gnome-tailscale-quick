@@ -50,71 +50,79 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: extension.js:162
+#: extension.js:167
 msgid "via %s"
 msgstr ""
 
-#: extension.js:164
+#: extension.js:169
 msgid "Login required"
 msgstr ""
 
-#: extension.js:166
+#: extension.js:171
+msgid "Awaiting approval"
+msgstr ""
+
+#: extension.js:173
 msgid "Disconnected"
 msgstr ""
 
-#: extension.js:182
+#: extension.js:189
 msgid "Log in to Tailscale…"
 msgstr ""
 
-#: extension.js:185
+#: extension.js:192
 msgid "This machine: %s — %s"
 msgstr ""
 
-#: extension.js:195
+#: extension.js:202
 msgid "Machines (%d/%d online)"
 msgstr ""
 
-#: extension.js:201
+#: extension.js:208
 msgid "No machines"
 msgstr ""
 
-#: extension.js:205
+#: extension.js:212
 msgid "Exit node: %s"
 msgstr ""
 
-#: extension.js:205
+#: extension.js:212
 msgid "none"
 msgstr ""
 
-#: extension.js:207
+#: extension.js:214
 msgid "None"
 msgstr ""
 
-#: extension.js:215
+#: extension.js:222
 msgid "offline"
 msgstr ""
 
-#: extension.js:354
+#: extension.js:365
 msgid "tailscale not installed"
 msgstr ""
 
-#: extension.js:354
+#: extension.js:365
 msgid "tailscaled unavailable"
 msgstr ""
 
-#: extension.js:386
+#: extension.js:403
 msgid "Disconnecting…"
 msgstr ""
 
-#: extension.js:388
+#: extension.js:405
 msgid "Connecting…"
 msgstr ""
 
-#: tailscale.js:37
+#: tailscale.js:39
 msgid "Could not run %s: %s"
 msgstr ""
 
-#: tailscale.js:43
+#: tailscale.js:59
+msgid "tailscale %s timed out"
+msgstr ""
+
+#: tailscale.js:61
 msgid "tailscale %s failed"
 msgstr ""
 
