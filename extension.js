@@ -134,6 +134,11 @@ class TailscaleToggle extends QuickMenuToggle {
             this._dnsSwitch, this._shieldsSwitch];
     }
 
+    // Forces the next update() to re-apply switch/menu state (reverts optimistic UI).
+    invalidate() {
+        this._lastKey = null;
+    }
+
     setBusy(text) {
         this.subtitle = text;
     }
@@ -162,6 +167,8 @@ class TailscaleToggle extends QuickMenuToggle {
             this.subtitle = exitPeer ? _('via %s').format(shortName(exitPeer)) : ipv4(self);
         else if (this.needsLogin)
             this.subtitle = _('Login required');
+        else if (state === 'NeedsMachineAuth')
+            this.subtitle = _('Awaiting approval');
         else
             this.subtitle = _('Disconnected');
         this.menu.setHeader(this._gicon, 'Tailscale', running ? tailnet : this.subtitle);
@@ -363,8 +370,13 @@ export default class TailscaleQuickExtension extends Extension {
     }
 
     async runAction(fn, busyText = null) {
-        if (!this._ts || this._busy)
+        if (!this._ts)
             return;
+        if (this._busy) {
+            // Ignored: put the UI (e.g. a switch already flipped) back in sync afterwards.
+            this._indicator.toggle.invalidate();
+            return;
+        }
         const ts = this._ts;
         this._busy = true;
         if (busyText)
@@ -375,6 +387,7 @@ export default class TailscaleQuickExtension extends Extension {
             if (this._ts !== ts || e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 return;
             notifyError(e);
+            this._indicator.toggle.invalidate();
         } finally {
             this._busy = false;
         }
